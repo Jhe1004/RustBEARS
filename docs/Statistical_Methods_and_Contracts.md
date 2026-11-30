@@ -18,6 +18,7 @@ Over $r$ discrete areas with state space $\mathcal{S} = \{\emptyset\} \cup \math
      $$\ln L_{\text{surv}}(\theta) = \ln\!\left(\sum_{i \in \mathcal{S}_+^{(M)}} \pi_i^{(M)} L_{\text{root}, i}\right) - \ln P_{\text{surv}}(\theta),$$
      where $P_{\text{surv}}(\theta) = \sum_{i \in \mathcal{S}_+^{(M)}} \pi_i^{(M)} \tilde{L}_{\text{root}, i}$ is evaluated by a second pruning pass initialized with ones across allowed present-day non-empty states and zero at $\emptyset$.
    - Eliminates the unconditioned survivorship penalty that drives DEC extinction estimates toward zero and inflates false selection of `+J`.
+   - Complements the branch-wise conditioned non-null transition probabilities ($P'_{ij} = P_{ij}/(1 - P_{i0})$) introduced for DEC models in RevBayes by Landis, Freyman, and Baldwin (2018, *Evolution* 72:2343–2359) by conditioning on joint survival across the entire phylogeny.
 
 3. **`"unconditional_complete"` (Generative Verification Mode)**
    - Sets $C(\emptyset \to \emptyset, \emptyset) = 1$ under a normalized root prior $\pi$ on $\mathcal{S}_+$ (requires `allow_null_tips = True` / `TRUE`), summing strictly to 1 across all $S^N$ tip outcomes (including extinct tips). Under uniform weights over the $K$ allowed non-empty root states, its log-likelihood on extant non-empty tips differs from unit-weight legacy pruning by $-\ln K$.

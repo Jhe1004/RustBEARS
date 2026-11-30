@@ -21,9 +21,9 @@
    - 完整保留 [`BioGeoBEARS`](http://phylo.wikidot.com/biogeobears)（Matzke 2013, 2014）在 R 端的全部 **545 个公开函数、S4 对象结构与绘图工具**——您现有的 R 分析脚本只需把 `library(BioGeoBEARS)` 替换为 `library(RustBEARS)` 即可直接运行，无需重写代码。
    - 在来自 77 项已发表研究的 1,339 组配置中精确复现原版对数似然（中位偏差 `9.95e-14`）与祖先状态概率（`<= 1.50e-14`），同时将 64 至 256 状态的最大似然优化在单核下提速 **2.8–17.3 倍**、在八核下相对原版最快配置提速 **4.1–36.1 倍**（严格八核对八核比较达 **10.9–205.5 倍**）。
 2. **现生末端存活条件似然（Tip-Survival Conditioning）**
-   - 修正在单层及岛屿按年代涌现的多时间层模型中因未扣除谱系中途灭绝概率而导致的“零灭绝偏差”与创始者事件物种形成（`+J`）假阳性偏高问题，同时完整保留单区域物种的沿枝局地绝迹过程。
+   - 在前人针对现生非空分布区确证偏差的条件化研究基础上（Lewis 2001；Landis et al. 2018 在 RevBayes 中的逐枝条件转移概率），RustBEARS 在单层及岛屿按年代涌现的多时间层模型中实现了全树联合存活条件似然，修正因未扣除谱系中途灭绝概率而导致的“零灭绝偏差”与创始者事件物种形成（`+J`）假阳性偏高问题，同时完整保留单区域物种的沿枝局地绝迹过程。
 3. **无试次上限的均匀化（Uniformization）随机建图**
-   - 用端点条件均匀化马尔可夫桥取代传统的逐枝正向试错拒绝抽样（30 项实证研究中位数提速 **170.9 倍**），彻底解决新涌现岛屿或罕见垫脚石路径上因接受率极低而卡死失败的问题，并保证每张随机历史按编号跨多线程严格确定性可复现。
+   - 将前人开创的时间分层 DEC 端点条件**均匀化（Uniformization）**马尔可夫桥随机建图方法（Rodrigue et al. 2008；Hobolth & Stone 2009；由 Landis et al. 2018 率先引入时间分层生物地理 DEC 随机建图并实现于 RevBayes）引入 BioGeoBEARS 兼容的 R 与 Python 引擎（30 项实证研究中位数提速 **170.9 倍**），彻底解决新涌现岛屿或罕见垫脚石路径上因接受率极低而卡死失败的问题，并保证每张随机历史按编号跨多线程严格确定性可复现。
 4. **一体化频率学派不确定性量化套件**
    - 内置五大诊断模块：**剖面似然置信区间**（含零边界探测与高灭绝平坦似然脊预警）、**参数自助法似然比检验**（支持断点续跑）、**Akaike 多模型加权平均**、**外部贝叶斯后验演化树集传递**，以及 **随机建图蒙特卡洛标准误（MCSE）与 MCMC 有效样本量（ESS）精度检验**。
 
@@ -232,6 +232,7 @@ rustbears fit \
 
 - Matzke, N. J. (2013). Probabilistic historical biogeography: new models for founder-event speciation, imperfect detection, and fossils allow improved accuracy and model-testing. *Frontiers of Biogeography*, 5(4), 242–248. https://doi.org/10.21425/F5FBG19694
 - Matzke, N. J. (2014). Model selection in historical biogeography reveals that founder-event speciation is a crucial process in island clades. *Systematic Biology*, 63(6), 951–970. https://doi.org/10.1093/sysbio/syu056
+- Landis, M. J., Freyman, W. A., & Baldwin, B. G. (2018). Retracing the Hawaiian silversword radiation despite phylogenetic, biogeographic, and paleogeographic uncertainty. *Evolution*, 72(11), 2343–2359. https://doi.org/10.1111/evo.13594 *(在 RevBayes 中率先提出时间分层 DEC 均匀化随机建图与非空现生分布区条件转移概率)*
 - He, J., Chen, J., Chen, W., & Xie, L. (2026). RustBEARS: Survival-Conditioned Likelihoods, Uniformization Stochastic Mapping, and Uncertainty Quantification for Historical Biogeography. *bioRxiv*, 2026.11.20.768172. https://doi.org/10.64898/2026.11.20.768172
 
 ```bibtex

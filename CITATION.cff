@@ -60,3 +60,19 @@ references:
     end: 970
     year: 2014
     doi: "10.1093/sysbio/syu056"
+  - type: article
+    title: "Retracing the Hawaiian silversword radiation despite phylogenetic, biogeographic, and paleogeographic uncertainty"
+    authors:
+      - family-names: "Landis"
+        given-names: "Michael J."
+      - family-names: "Freyman"
+        given-names: "William A."
+      - family-names: "Baldwin"
+        given-names: "Bruce G."
+    journal: "Evolution"
+    volume: 72
+    issue: 11
+    start: 2343
+    end: 2359
+    year: 2018
+    doi: "10.1111/evo.13594"

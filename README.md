@@ -21,9 +21,9 @@
    - Retains all **545 public R functions, S4 classes, and plotting utilities** of [`BioGeoBEARS`](http://phylo.wikidot.com/biogeobears) (Matzke 2013, 2014)—existing R scripts run unchanged simply by replacing `library(BioGeoBEARS)` with `library(RustBEARS)`.
    - Reproduces `BioGeoBEARS` log-likelihoods (`median |ΔlnL| = 9.95e-14`) and ancestral probabilities (`<= 1.50e-14`) across 1,339 configurations from 77 published studies, while accelerating 64- to 256-state optimization **2.8–17.3×** on 1 core and **4.1–36.1×** on 8 cores over the fastest `BioGeoBEARS` setting (**10.9–205.5×** in strict 8-vs-8 core runs).
 2. **Extant Tip-Survival-Conditioned Likelihoods**
-   - Corrects the unconditioned null-range survivorship bias that drives DEC local extinction estimates toward zero and inflates support for founder-event speciation (`+J`), across both unstratified phylogenies and multi-stratum models with chronologically emerging islands.
+   - Building on prior ascertainment-conditioning work for non-empty extant ranges (Lewis 2001; Landis et al. 2018 in RevBayes), RustBEARS conditions the whole-tree likelihood on all sampled extant tips surviving with non-empty ranges, correcting the unconditioned null-range survivorship bias that drives DEC local extinction estimates toward zero and inflates support for founder-event speciation (`+J`), across both unstratified phylogenies and multi-stratum models with chronologically emerging islands.
 3. **Trial-Free Uniformization Stochastic Mapping**
-   - Replaces trial-limited branch-wise rejection sampling with endpoint-conditioned **Uniformization** Markov bridges (**170.9×** median speedup across 30 empirical studies), resolving rare stepping-stone pathways without trial-limit failures and guaranteeing deterministic per-map histories regardless of thread count.
+   - Brings endpoint-conditioned **Uniformization** Markov bridges (Rodrigue et al. 2008; Hobolth & Stone 2009; pioneered for time-stratified DEC stochastic mapping in RevBayes by Landis et al. 2018) into a BioGeoBEARS-compatible R and Python engine (**170.9×** median speedup across 30 empirical studies), resolving rare stepping-stone pathways without trial-limit failures and guaranteeing deterministic per-map histories regardless of thread count.
 4. **Integrated Frequentist Uncertainty Quantification**
    - Built-in routines for **profile likelihood confidence intervals**, **parametric bootstrap likelihood-ratio tests** (with resumable checkpoints), **Akaike model averaging**, **external posterior-tree propagation**, and **stochastic mapping Monte Carlo precision / MCMC ESS diagnostics**.
 
@@ -232,6 +232,7 @@ When publishing analyses conducted with `RustBEARS`, please cite **both** the fo
 
 - Matzke, N. J. (2013). Probabilistic historical biogeography: new models for founder-event speciation, imperfect detection, and fossils allow improved accuracy and model-testing. *Frontiers of Biogeography*, 5(4), 242–248. https://doi.org/10.21425/F5FBG19694
 - Matzke, N. J. (2014). Model selection in historical biogeography reveals that founder-event speciation is a crucial process in island clades. *Systematic Biology*, 63(6), 951–970. https://doi.org/10.1093/sysbio/syu056
+- Landis, M. J., Freyman, W. A., & Baldwin, B. G. (2018). Retracing the Hawaiian silversword radiation despite phylogenetic, biogeographic, and paleogeographic uncertainty. *Evolution*, 72(11), 2343–2359. https://doi.org/10.1111/evo.13594 *(pioneered time-stratified uniformization biogeographical stochastic mapping and conditioned non-null DEC transition probabilities in RevBayes)*
 - He, J., Chen, J., Chen, W., & Xie, L. (2026). RustBEARS: Survival-Conditioned Likelihoods, Uniformization Stochastic Mapping, and Uncertainty Quantification for Historical Biogeography. *bioRxiv*, 2026.11.20.768172. https://doi.org/10.64898/2026.11.20.768172
 
 ```bibtex
